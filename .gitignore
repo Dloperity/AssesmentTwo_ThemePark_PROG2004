@@ -1,0 +1,5 @@
+bin/
+*.class
+data/
+verification/
+*.zip

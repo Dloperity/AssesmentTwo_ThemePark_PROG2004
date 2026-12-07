@@ -1,0 +1,23 @@
+PARK,1,6
+STAFF,101,Alex Operator,30,Ride operator
+STAFF,102,Morgan Inspector,40,Safety inspector
+STAFF,103,Casey Performer,25,Show operator
+VISITOR,201,Alex Green,20,Standard
+VISITOR,202,Alex Green,35,VIP
+VISITOR,203,Jordan,12,Junior
+VISITOR,204,Devon,60,Senior
+VISITOR,205,赵刚,28,Standard
+VISITOR,206,Riley,25,VIP
+ATTRACTION,RIDE,R1,River Ride,2,101,2,true
+ATTRACTION,RIDE,R2,Sky Wheel,3,101,1,false
+ATTRACTION,SHOW,S1,Stage Show,3,103,1,
+TOILET,T1,North Toilets,true
+QUEUE,R1,206;203
+HISTORY,R1,201;202;203;201
+QUEUE,R2,205
+HISTORY,R2,204
+QUEUE,S1,202;206
+HISTORY,S1,201
+INSPECTION,R1,1,102,true,Brakes checked
+INSPECTION,R2,1,102,false,Repair required
+INSPECTION,T1,1,102,true,Clean and safe

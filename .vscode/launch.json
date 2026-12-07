@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "AssignmentTwo",
+      "request": "launch",
+      "mainClass": "AssignmentTwo",
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}",
+      "vmArgs": "-Dfile.encoding=UTF-8"
+    }
+  ]
+}
