@@ -232,16 +232,63 @@ public class ThemePark {
     }
 
     public synchronized void displayStatistics() {
-        for (Attraction attraction : attractions.values()) { System.out.println(attraction); }
-        System.out.println("Park service events=" + statistics.getTotalServed()
-            + "; history total=" + getHistoryServiceTotal() + "; distinct visitors=" + getDistinctVisitorCount());
+        for (Attraction attraction : attractions.values()) {
+            System.out.println(attraction.getId() + ": visits=" + attraction.getServedCount()
+                + ", waiting=" + attraction.getWaitingCount() + ", cycles=" + attraction.getCyclesRun());
+        }
+        System.out.println("Total visits=" + statistics.getTotalServed() + ", history total=" + getHistoryServiceTotal());
+        System.out.println("Distinct visitors=" + getDistinctVisitorCount());
     }
 
     public synchronized void displayAll() {
-        System.out.println("STAFF " + getStaffMembers());
-        System.out.println("VISITORS " + getVisitors());
-        System.out.println("ATTRACTIONS " + getAttractions());
-        System.out.println("TOILETS " + getToilets());
+        displayStaffMembers();
+        displayVisitors();
+        displayAttractions();
+        displayToilets();
+    }
+
+    // Keep each record separate so a long list is easier to read.
+    public synchronized void displayStaffMembers() {
+        System.out.println("Staff (" + staff.size() + "):");
+        if (staff.isEmpty()) { System.out.println("  (empty)"); }
+        for (Staff employee : staff.values()) {
+            System.out.println("  " + employee.getId() + " " + employee.getName()
+                + " | age=" + employee.getAge() + " | " + employee.getRole());
+        }
+    }
+
+    public synchronized void displayVisitors() {
+        System.out.println("Visitors (" + visitors.size() + "):");
+        if (visitors.isEmpty()) { System.out.println("  (empty)"); }
+        for (Visitor visitor : visitors.values()) {
+            System.out.println("  " + visitor.getId() + " " + visitor.getName()
+                + " | age=" + visitor.getAge() + " | " + visitor.getTicketType());
+        }
+    }
+
+    public synchronized void displayAttractions() {
+        System.out.println("Attractions (" + attractions.size() + "):");
+        if (attractions.isEmpty()) { System.out.println("  (empty)"); }
+        for (Attraction attraction : attractions.values()) {
+            Staff operator = attraction.getOperator();
+            System.out.println("  " + attraction.getId() + " " + attraction.getName()
+                + " [" + attraction.getType() + "], capacity=" + attraction.getCapacity());
+            System.out.println("    operator=" + (operator == null ? "none" : operator.getId())
+                + ", waiting=" + attraction.getWaitingCount());
+            String safety = attraction instanceof Inspectable
+                ? ", open=" + ((Inspectable) attraction).isAvailable() : "";
+            System.out.println("    visits=" + attraction.getServedCount()
+                + ", cycles=" + attraction.getCyclesRun() + safety);
+        }
+    }
+
+    public synchronized void displayToilets() {
+        System.out.println("Toilets (" + toilets.size() + "):");
+        if (toilets.isEmpty()) { System.out.println("  (empty)"); }
+        for (Toilet toilet : toilets.values()) {
+            System.out.println("  " + toilet.getId() + " " + toilet.getName()
+                + " | open=" + toilet.isAvailable());
+        }
     }
 
     public synchronized void requireStableSnapshot() {

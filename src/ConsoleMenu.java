@@ -88,7 +88,7 @@ public class ConsoleMenu {
         switch (crudChoice()) {
             case 0: break;
             case 1: park.addStaff(new Staff(input.number("Staff ID"), input.text("Name"), input.number("Age"), input.text("Role"))); break;
-            case 2: System.out.println(park.getStaffMembers()); break;
+            case 2: park.displayStaffMembers(); break;
             case 3: System.out.println(park.getStaff(input.number("Staff ID"))); break;
             case 4: park.updateStaff(input.number("Staff ID"), input.text("New name"), input.number("New age"), input.text("New role")); break;
             case 5: park.removeStaff(input.number("Staff ID")); break;
@@ -99,7 +99,7 @@ public class ConsoleMenu {
         switch (crudChoice()) {
             case 0: break;
             case 1: park.addVisitor(new Visitor(input.number("Visitor ID"), input.text("Name"), input.number("Age"), input.text("Ticket type"))); break;
-            case 2: System.out.println(park.getVisitors()); break;
+            case 2: park.displayVisitors(); break;
             case 3: System.out.println(park.getVisitor(input.number("Visitor ID"))); break;
             case 4: park.updateVisitor(input.number("Visitor ID"), input.text("New name"), input.number("New age"), input.text("New ticket")); break;
             case 5: park.removeVisitor(input.number("Visitor ID")); break;
@@ -116,7 +116,7 @@ public class ConsoleMenu {
                 Attraction attraction = "RIDE".equalsIgnoreCase(type)
                     ? new Ride(id, name, capacity, park.getStatistics()) : new Show(id, name, capacity, park.getStatistics());
                 park.addAttraction(attraction); break;
-            case 2: System.out.println(park.getAttractions()); break;
+            case 2: park.displayAttractions(); break;
             case 3: System.out.println(park.getAttraction(input.text("Attraction ID"))); break;
             case 4: park.updateAttraction(input.text("Attraction ID"), input.text("New name"), input.positive("New capacity")); break;
             case 5: park.removeAttraction(input.text("Attraction ID")); break;
@@ -127,7 +127,7 @@ public class ConsoleMenu {
         switch (crudChoice()) {
             case 0: break;
             case 1: park.addToilet(new Toilet(input.text("Toilet ID"), input.text("Name"))); break;
-            case 2: System.out.println(park.getToilets()); break;
+            case 2: park.displayToilets(); break;
             case 3: System.out.println(park.getToilet(input.text("Toilet ID"))); break;
             case 4: park.getToilet(input.text("Toilet ID")).setName(input.text("New name")); break;
             case 5: park.removeToilet(input.text("Toilet ID")); break;
@@ -182,7 +182,9 @@ public class ConsoleMenu {
             case 3:
                 Inspectable item = park.getInspectable(id);
                 System.out.println("Available=" + item.isAvailable() + "; inspection in progress=" + item.isInspectionInProgress());
-                System.out.println(item.getInspectionRecords()); break;
+                if (item.getInspectionRecords().isEmpty()) { System.out.println("  (no checks recorded)"); }
+                for (InspectionRecord record : item.getInspectionRecords()) { System.out.println("  " + record); }
+                break;
             default: System.out.println("WARNING: Unknown action.");
         }
     }

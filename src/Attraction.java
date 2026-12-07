@@ -124,7 +124,11 @@ public abstract class Attraction {
     private void printVisitors(String label, Iterator<Visitor> iterator) {
         log(label);
         if (!iterator.hasNext()) { System.out.println("  (empty)"); }
-        while (iterator.hasNext()) { System.out.println("  " + iterator.next()); }
+        while (iterator.hasNext()) {
+            Visitor visitor = iterator.next();
+            System.out.println("  " + visitor.getId() + " " + visitor.getName()
+                + " | age=" + visitor.getAge() + " | " + visitor.getTicketType());
+        }
     }
 
     public abstract String getType();
