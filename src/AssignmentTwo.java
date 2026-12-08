@@ -39,6 +39,7 @@ public class AssignmentTwo {
         runExamples();
         checks = 0;
         checkInputErrors();
+        checkConsoleInput();
         checkFileErrors();
         int total = allExampleChecks + checks;
         System.out.println("ALL " + total + " PROJECT CHECKS PASSED.");
@@ -516,6 +517,46 @@ public class AssignmentTwo {
         try { new Visitor(1, "Bad,Name", 20); }
         catch (IllegalArgumentException ex) { rejected = true; }
         check(rejected, "Names cannot contain the file separator");
+    }
+
+    // Use fixed input to check the return prompt without typing each time.
+    private static void checkConsoleInput() {
+        step("CHECK console input and return");
+        try (Scanner scanner = new Scanner("0\n5\n")) {
+            ConsoleInput sample = new ConsoleInput(scanner);
+            check(sample.waitForBack() && sample.number("Next choice") == 5,
+                "Returning with 0 leaves the next choice unread");
+        }
+        try (Scanner scanner = new Scanner("text\n-1\n3\n0\n7\n")) {
+            ConsoleInput sample = new ConsoleInput(scanner);
+            check(sample.waitForBack() && sample.number("Next choice") == 7,
+                "The return prompt skips bad input and waits for 0");
+        }
+        // Ending input should close the wait instead of asking forever.
+        try (Scanner scanner = new Scanner("")) {
+            check(!new ConsoleInput(scanner).waitForBack(), "Empty input ends the return wait safely");
+        }
+        try (Scanner scanner = new Scanner("3\n")) {
+            check(!new ConsoleInput(scanner).waitForBack(), "Input ending before 0 also ends the wait");
+        }
+        try (Scanner scanner = new Scanner("text\n2147483648\n-1\n6\n")) {
+            check(new ConsoleInput(scanner).number("Number") == 6,
+                "Number input rejects text, overflow and negative values");
+        }
+        try (Scanner scanner = new Scanner("0\ntext\n-1\n2\n")) {
+            check(new ConsoleInput(scanner).positive("Capacity") == 2,
+                "Positive input keeps asking until the value is above 0");
+        }
+        try (Scanner scanner = new Scanner("maybe\nY\nn\n")) {
+            ConsoleInput sample = new ConsoleInput(scanner);
+            check(sample.yesNo("Confirm") && !sample.yesNo("Confirm again"),
+                "Confirmation rejects unknown answers and reads yes or no");
+        }
+        try (Scanner scanner = new Scanner("\n   \n  赵 刚  \n")) {
+            check("赵 刚".equals(new ConsoleInput(scanner).text("Name")),
+                "Text input rejects blank lines and keeps spaces inside a name");
+        }
+        System.out.println("Console input checks passed: 8.");
     }
 
     private static ArrayList<String> fileRows() {

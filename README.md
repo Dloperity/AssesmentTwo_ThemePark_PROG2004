@@ -71,10 +71,22 @@ java "-Dfile.encoding=UTF-8" -cp bin AssignmentTwo --interactive
 ```
 
 - `--all`: 11 examples and 83 checks.
-- `--verify`: all examples plus 17 input/file error checks, 100 checks in total.
+- `--verify`: 83 example checks, 17 input/file error checks and 8 console input checks, 108 checks in total.
 - `--interactive`: start management with an empty park.
 
 `--all` and `--verify` exit when finished without waiting for 0. Both require the project root as the working folder to read the samples.
+
+The 8 console checks cover returning with 0, keeping the next choice unread, retrying bad input, end of input, integer limits, positive values, yes/no input and names with spaces. Input-error messages in this mode are expected; the final line should be `ALL 108 PROJECT CHECKS PASSED.`
+
+### Quick checks
+
+| Action | Expected result |
+| --- | --- |
+| Run example 4, then enter 1 at `0 Back` | The result stays on screen; only 0 returns to the menu |
+| Open 13, add a visitor with an unused ID, then find it | The saved details appear; changes remain after leaving and reopening 13 |
+| Save and reload through management menu 10 | Queues, history and totals are restored; confirm before replacing current data |
+| Preview `examples/park-damaged.txt` and cancel | Warnings are shown; the current park remains in use |
+| Run example 10 | Final totals show 18 service events and 6 different visitors |
 
 For task analysis and class design, see the Chinese [design notes](项目设计说明.md). Source files, sample data, VS Code settings and notes are included. Generated `bin`, `data`, `verification` and `.class` files are excluded by `.gitignore`.
 
@@ -147,9 +159,21 @@ java "-Dfile.encoding=UTF-8" -cp bin AssignmentTwo --interactive
 ```
 
 - `--all`：运行 11 个示例，共 83 项检查。
-- `--verify`：在全部示例之外增加 17 项输入与文件错误检查，共 100 项。
+- `--verify`：83 项功能检查、17 项输入与文件错误检查，再加 8 项控制台输入检查，共 108 项。
 - `--interactive`：从空公园进入管理菜单。
 
 `--all` 和 `--verify` 结束后直接退出，不等待输入 0。运行这两种方式时，请使用项目根目录作为工作目录，以便读取示例。
+
+新增的 8 项控制台检查覆盖输入 0 返回、保留下一条选择、错误输入重试、输入结束、整数范围、正数限制、确认输入和带空格的姓名。此模式中的输入错误提示属于预设测试，最后应显示 `ALL 108 PROJECT CHECKS PASSED.`。
+
+### 快速检查
+
+| 操作 | 预期结果 |
+| --- | --- |
+| 运行示例 4，在 `0 Back` 输入 1 | 结果继续停留，只有输入 0 才返回菜单 |
+| 进入 13，新增一个未使用 ID 的游客，再按 ID 查询 | 显示新增资料；离开后重新进入 13，修改仍保留 |
+| 在管理菜单 10 保存并重新加载 | 队列、历史和统计恢复；替换当前数据前需要确认 |
+| 预览 `examples/park-damaged.txt` 后取消 | 显示警告，继续使用当前公园 |
+| 运行示例 10 | 最终为 18 次服务、6 名不同游客 |
 
 任务分析和类设计见[项目设计说明](项目设计说明.md)。仓库保留源码、示例、VS Code 配置和说明文件；生成的 `bin`、`data`、`verification` 和 `.class` 文件通过 `.gitignore` 排除。
